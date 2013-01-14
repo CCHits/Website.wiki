@@ -1,0 +1,51 @@
+In order to add a vote link to a track on the CCHits site from your own listings, then you need to know the track number for that track, this has been covered on other pages, but if you don't know it, then Footnote [[#FindingTracks|[1]]] will help.
+
+The format of the vote URLs is:
+
+  <nowiki>http://cchits.net/vote/TRACKID</nowiki>
+
+Optionally, you can also include a show ID [[#FindingShows|[2]]]:
+
+  <nowiki>http://cchits.net/vote/TRACKID/SHOWID</nowiki>
+
+= Notes =
+
+----
+
+<div id="FindingTracks">[1]: This can be found via a couple of ways, but the easiest is to find the track on the CCHits.net site and click on the vote button. Look at the URL, which should be something like <nowiki>http://cchits.net/vote/12345</nowiki>. Make a note of the number there - it's the TrackID.
+
+If you can't easily find the track on the site, you can use an API calls to find the track you're after. Either with cURL [[#cURL|[3]]] or the Browser, go to 
+
+  <nowiki>http://cchits.net/api/searchtrack/A%20Track%20Name</nowiki>
+
+This will either return an empty response:
+
+  json[]
+
+or some data:
+
+  json{"1":{"intTrackID":"1","intArtistID":"1",.....
+
+If you don't find what you're expecting, you can reduce the length of the text you're searching for <nowiki>http://cchits.net/api/searchtrack/A%20Tr</nowiki>, although this would, potentially, give you a much larger set of data to work back from.
+
+The important detail in the json response is here: 
+
+  "intTrackID":"1"</div>
+
+----
+
+<div id="FindingShows">[2]:</div> You should only ever be creating a link to a showID that actually exists, otherwise the vote counter will try and associate to a show that doesn't exist. Right now it's not an issue, but in the longer-term plans, the track information should show a vote proportion which came from each show. If you're referencing a show which doesn't exist... then the vote just gets counted against the track, not the show. It's madness I tell you! To get the showID, if you've not followed the link here from one of the pages which talks about getting ShowID's, then make this API call:
+
+  <nowiki>http://cchits.net/api/gettrack/TRACKID</nowiki>
+
+Obviously, that TRACKID would be the numeric trackID discovered above. This will return the following JSON:
+
+  json{"trackid":1,...,"shows":[{"id":"1","url":"http:\/\/example.com","name":"A Show"}]}
+
+The ShowID here (make sure the URL and Show Name are right) is
+
+  "id":"1"</div>
+
+----
+
+<div id="cURL">[3]: cURL is a command-line web client. It's available for [http://curl.haxx.se/dlwiz/?type=bin&os=Win32&flav=-&ver=2000%2FXP Windows], [http://curl.haxx.se/dlwiz/?type=bin&os=Mac+OS+X Mac], Linux (install from your package manager) and [http://curl.haxx.se/download.html just about every other platform there is going]!</div>
