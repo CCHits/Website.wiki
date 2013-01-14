@@ -1,10 +1,10 @@
-In order to add a vote link to a track on the CCHits site from your own listings, then you need to know the track number for that track, this has been covered on other pages, but if you don't know it, then Footnote [[#FindingTracks|[1]]] will help.
+In order to add a vote link to a track on the CCHits site from your own listings, then you need to know the track number for that track, this has been covered on other pages, but if you don't know it, then Footnote [[https://github.com/CCHits/Website/wiki/Add-vote-links-to-your-site#FindingTracks|[1]]] will help.
 
 The format of the vote URLs is:
 
   <nowiki>http://cchits.net/vote/TRACKID</nowiki>
 
-Optionally, you can also include a show ID [[#FindingShows|[2]]]:
+Optionally, you can also include a show ID [[https://github.com/CCHits/Website/wiki/Add-vote-links-to-your-site#FindingShows|[2]]]:
 
   <nowiki>http://cchits.net/vote/TRACKID/SHOWID</nowiki>
 
@@ -14,7 +14,7 @@ Optionally, you can also include a show ID [[#FindingShows|[2]]]:
 
 <div id="FindingTracks">[1]: This can be found via a couple of ways, but the easiest is to find the track on the CCHits.net site and click on the vote button. Look at the URL, which should be something like <nowiki>http://cchits.net/vote/12345</nowiki>. Make a note of the number there - it's the TrackID.
 
-If you can't easily find the track on the site, you can use an API calls to find the track you're after. Either with cURL [[#cURL|[3]]] or the Browser, go to 
+If you can't easily find the track on the site, you can use an API calls to find the track you're after. Either with cURL [[https://github.com/CCHits/Website/wiki/Add-vote-links-to-your-site#cURL|[3]]] or the Browser, go to 
 
   <nowiki>http://cchits.net/api/searchtrack/A%20Track%20Name</nowiki>
 
